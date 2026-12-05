@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test server/routeProxy.test.ts"
+    "test": "node --experimental-strip-types --test server/*.test.ts"
   },
   "dependencies": {
     "maplibre-gl": "^6.21.0",
