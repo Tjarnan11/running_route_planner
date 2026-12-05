@@ -58,3 +58,56 @@ body,
   color: #52655d;
   font-size: 0.9rem;
 }
+
+.panel form {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.panel label {
+  font-weight: 600;
+}
+
+.panel input,
+.panel button {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.panel input {
+  padding: 8px 10px;
+  border: 1px solid #8da49a;
+}
+
+.panel button {
+  border: 0;
+  background: #087c63;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.route-status:not(:empty) {
+  margin-top: 12px;
+}
+
+.error {
+  color: #a43523;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+}

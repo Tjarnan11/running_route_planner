@@ -9,12 +9,15 @@ Build a free, mobile-friendly web app that turns a chosen start point and target
 - React, TypeScript, and Vite are set up with a production build command.
 - MapLibre GL JS displays an OpenFreeMap map, initially centered on Stockholm, with zoom controls.
 - Clicking the map places or moves a starting marker and shows its coordinates.
-- There is no distance input, route generation or display, routing provider integration, waypoint editing, API proxy, or deployment setup yet.
+- A 1–30 km distance input requests one foot-walking round trip through a local server endpoint. The app draws the route, shows its measured distance, and explains missing or unusable routes.
+- The local endpoint keeps the openrouteservice key off the client, requests ferry avoidance, and rejects routes that are not closed or miss the target by more than 10%.
+- Waypoint editing, alternatives, a production API proxy, and deployment setup are still pending.
 
 ## MVP milestones
 
-1. **Generate one complete loop.** Add a distance input and generate action. Put routing calls behind a small provider-facing module, request a pedestrian route through openrouteservice, and draw the returned loop and actual distance on the map. Show loading and useful failure states.
+1. **Generate one complete loop — implemented; visual acceptance pending.** Added the distance input, generate action, provider-facing server module, map route display, measured distance, loading state, and useful failure states. Automated checks cover 5 km and 6 km requests, ferry avoidance, distance tolerance, and loop closure. Real backend requests now use the current HeiGIT endpoint.
    - **Accept when:** A user can choose a start, request 5 km or 6 km, and see a route returning to that start with its measured distance, or a clear explanation that no route was found. Test several urban and park starts on desktop and mobile. Use an initial target of within 10% of the requested distance; revise it after real route trials.
+   - **Live backend trial (2026-12-05):** Six requests across central Stockholm, Hagaparken edge, and Djurgården returned one accepted loop (Djurgården, 6 km target → 6.58 km) and five clear distance-tolerance errors. Four additional direct provider samples missed their targets by 11.5%, 13.2%, 15.3%, and 46.2%. Keep the initial 10% limit until the routes have been reviewed visually; desktop and mobile map checks remain.
 2. **Make generated routes suitable for running.** Improve loop shape and distance selection, reject obvious backtracking or impossible segments, and establish ferry avoidance. Check pedestrian access and route geometry against representative cases.
    - **Accept when:** A small set of documented test locations produces plausible loops without ferry crossings or obvious repeated out-and-back stretches; unsuitable results are rejected rather than shown as good routes.
 3. **Offer meaningful alternatives.** Generate multiple candidates in different directions and filter near-duplicates. Let users switch between them while keeping the same start and target distance.
@@ -26,14 +29,14 @@ Build a free, mobile-friendly web app that turns a chosen start point and target
 
 ## Technical risks and decisions
 
-- **Routing capability and limits:** Validate openrouteservice's current support for round trips, distance targets, waypoints, pedestrian profiles, request quotas, and route geometry before relying on them. Keep provider-specific requests and responses out of map/UI components so a provider change stays contained.
+- **Routing capability and limits:** The pedestrian round-trip request works at `api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson`; the former `api.openrouteservice.org` URL has been removed. Validate waypoints, request quotas, and route geometry more fully before relying on them. Keep provider-specific requests and responses out of map/UI components so a provider change stays contained.
 - **Ferries and path quality:** A pedestrian profile may still return undesirable crossings or awkward loops. Verify whether the provider can exclude ferries; otherwise detect and reject them, and explain when no suitable route is available.
-- **API key security:** Browser-bundled environment variables are visible to users. Use a small server-side proxy, such as a Cloudflare Worker, for the routing key before public use; add rate limiting or equivalent abuse controls.
+- **API key security:** Browser-bundled environment variables are visible to users. The Vite development and preview servers now proxy local routing calls using `ORS_API_KEY`. Use a small Cloudflare Worker or equivalent server-side endpoint for public deployment; add rate limiting or equivalent abuse controls.
 - **Free operation:** Confirm current OpenFreeMap, openrouteservice, and Cloudflare terms, quotas, and free-tier limits before launch. Keep requests bounded and avoid assuming that free tiers will cover unrestricted public traffic.
 
 ## Next implementation task
 
-Start milestone 1 with a narrow routing spike: verify the routing service's loop, pedestrian, distance, and ferry controls using a few representative start points. Then add a minimal routing module, a distance input and generate action, and map rendering for one route. Display the returned distance and a failure message when no usable loop is available. Decide how to keep the API key off the client before connecting live routing, with a small Cloudflare Worker proxy as the preferred public-deployment path.
+Finish milestone 1 by inspecting the generated route and failure states on desktop and mobile at several urban and park starts. Use the live trial results to decide whether the 10% target should change. Milestone 2 has not started.
 
 ## After the MVP
 
