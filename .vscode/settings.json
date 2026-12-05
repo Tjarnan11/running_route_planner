@@ -1,0 +1,20 @@
+{
+    "workbench.colorCustomizations": {
+        "commandCenter.border": "#15202b99",
+        "commandCenter.foreground": "#15202b",
+        "sash.hoverBorder": "#b2c3e6",
+        "statusBar.background": "#8ca5d9",
+        "statusBar.debuggingBackground": "#8ca5d9",
+        "statusBar.debuggingForeground": "#15202b",
+        "statusBar.foreground": "#15202b",
+        "statusBar.inactiveBackground": "#8ca5d9",
+        "statusBarItem.hoverBackground": "#6687cc",
+        "statusBarItem.remoteBackground": "#c03f69",
+        "statusBarItem.remoteForeground": "#15202b",
+        "titleBar.activeBackground": "#8ca5d9",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#8ca5d999",
+        "titleBar.inactiveForeground": "#15202b99"
+    },
+    "peacock.color": "#8ca5d9"
+}
